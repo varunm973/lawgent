@@ -1,0 +1,8 @@
+{
+  "/dashboard/calendar/page": "app/dashboard/calendar/page.js",
+  "/dashboard/cases/page": "app/dashboard/cases/page.js",
+  "/dashboard/documents/page": "app/dashboard/documents/page.js",
+  "/dashboard/caseguardian/page": "app/dashboard/caseguardian/page.js",
+  "/dashboard/caseguardian/status-bot/page": "app/dashboard/caseguardian/status-bot/page.js",
+  "/dashboard/caseguardian/upload/page": "app/dashboard/caseguardian/upload/page.js"
+}

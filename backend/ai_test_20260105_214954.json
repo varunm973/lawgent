@@ -1,0 +1,668 @@
+{
+  "total": 110,
+  "passed": 55,
+  "failed": 0,
+  "errors": 55,
+  "results": [
+    {
+      "query": "brief about this case",
+      "category": "case_info",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "tell me about the case",
+      "category": "case_info",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "case details",
+      "category": "case_info",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "summary of case",
+      "category": "case_info",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "what is this case about",
+      "category": "case_info",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "case overview",
+      "category": "case_info",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "explain the case",
+      "category": "case_info",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "case information",
+      "category": "case_info",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "about this case",
+      "category": "case_info",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "give me case brief",
+      "category": "case_info",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "when is next date",
+      "category": "next_date",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "next hearing date",
+      "category": "next_date",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "when is the next court date",
+      "category": "next_date",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "next date of hearing",
+      "category": "next_date",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "what is next hearing",
+      "category": "next_date",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "when do we go to court next",
+      "category": "next_date",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "upcoming hearing",
+      "category": "next_date",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "court date",
+      "category": "next_date",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "next appearance",
+      "category": "next_date",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "when is hearing",
+      "category": "next_date",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "last order date",
+      "category": "last_order",
+      "status": "PASS",
+      "response": "📋 I don't have the order date information in my records.\n\n**Tip:** Upload your court orders and I'll"
+    },
+    {
+      "query": "when was last order",
+      "category": "last_order",
+      "status": "PASS",
+      "response": "📋 I don't have the order date information in my records.\n\n**Tip:** Upload your court orders and I'll"
+    },
+    {
+      "query": "last order date by high court",
+      "category": "last_order",
+      "status": "PASS",
+      "response": "📋 I don't have the order date information in my records.\n\n**Tip:** Upload your court orders and I'll"
+    },
+    {
+      "query": "filing date",
+      "category": "last_order",
+      "status": "PASS",
+      "response": "📋 I don't have the order date information in my records.\n\n**Tip:** Upload your court orders and I'll"
+    },
+    {
+      "query": "when was case filed",
+      "category": "last_order",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "previous order",
+      "category": "last_order",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "last judgment",
+      "category": "last_order",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "recent order",
+      "category": "last_order",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "order date",
+      "category": "last_order",
+      "status": "PASS",
+      "response": "📋 I don't have the order date information in my records.\n\n**Tip:** Upload your court orders and I'll"
+    },
+    {
+      "query": "last hearing outcome",
+      "category": "last_order",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "what to do next",
+      "category": "next_steps",
+      "status": "PASS",
+      "response": "## 📝 Recommended Next Steps\n\n1. **Track next hearing date**\n   - Monitor court website for updates\n "
+    },
+    {
+      "query": "what should I do next",
+      "category": "next_steps",
+      "status": "PASS",
+      "response": "## 📝 Recommended Next Steps\n\n1. **Track next hearing date**\n   - Monitor court website for updates\n "
+    },
+    {
+      "query": "next steps",
+      "category": "next_steps",
+      "status": "PASS",
+      "response": "## 📝 Recommended Next Steps\n\n1. **Track next hearing date**\n   - Monitor court website for updates\n "
+    },
+    {
+      "query": "what action to take",
+      "category": "next_steps",
+      "status": "PASS",
+      "response": "## 📝 Recommended Next Steps\n\n1. **Track next hearing date**\n   - Monitor court website for updates\n "
+    },
+    {
+      "query": "what is recommended",
+      "category": "next_steps",
+      "status": "PASS",
+      "response": "## 📝 Recommended Next Steps\n\n1. **Track next hearing date**\n   - Monitor court website for updates\n "
+    },
+    {
+      "query": "advice please",
+      "category": "next_steps",
+      "status": "PASS",
+      "response": "## 📝 Recommended Next Steps\n\n1. **Track next hearing date**\n   - Monitor court website for updates\n "
+    },
+    {
+      "query": "updates regarding this case",
+      "category": "next_steps",
+      "status": "PASS",
+      "response": "## 📝 Recommended Next Steps\n\n1. **Track next hearing date**\n   - Monitor court website for updates\n "
+    },
+    {
+      "query": "what now",
+      "category": "next_steps",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "plan of action",
+      "category": "next_steps",
+      "status": "PASS",
+      "response": "## 📝 Recommended Next Steps\n\n1. **Track next hearing date**\n   - Monitor court website for updates\n "
+    },
+    {
+      "query": "recommendations",
+      "category": "next_steps",
+      "status": "PASS",
+      "response": "## 📝 Recommended Next Steps\n\n1. **Track next hearing date**\n   - Monitor court website for updates\n "
+    },
+    {
+      "query": "breif about case",
+      "category": "misspell",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "nxt hearing date",
+      "category": "misspell",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "wht to do next",
+      "category": "misspell",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "lst order date",
+      "category": "misspell",
+      "status": "PASS",
+      "response": "📋 I don't have the order date information in my records.\n\n**Tip:** Upload your court orders and I'll"
+    },
+    {
+      "query": "summery of case",
+      "category": "misspell",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "recomendations",
+      "category": "misspell",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "advise me",
+      "category": "misspell",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "precidents",
+      "category": "misspell",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "whn is nxt date",
+      "category": "misspell",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "breaf about cse",
+      "category": "misspell",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "hw to procede",
+      "category": "misspell",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "wat r the dtes",
+      "category": "misspell",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "tel me abt case",
+      "category": "misspell",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "nex heering",
+      "category": "misspell",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "advce pls",
+      "category": "misspell",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "next date?",
+      "category": "short",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "brief",
+      "category": "short",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "what next",
+      "category": "short",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "updates",
+      "category": "short",
+      "status": "PASS",
+      "response": "## 📝 Recommended Next Steps\n\n1. **Track next hearing date**\n   - Monitor court website for updates\n "
+    },
+    {
+      "query": "status",
+      "category": "short",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "help",
+      "category": "short",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "date",
+      "category": "short",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "info",
+      "category": "short",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "details",
+      "category": "short",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "summary",
+      "category": "short",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "WHEN IS NEXT DATE",
+      "category": "uppercase",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "Brief About This Case",
+      "category": "titlecase",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "what TO DO next?",
+      "category": "mixed_case",
+      "status": "PASS",
+      "response": "## 📝 Recommended Next Steps\n\n1. **Track next hearing date**\n   - Monitor court website for updates\n "
+    },
+    {
+      "query": "   brief about case   ",
+      "category": "whitespace",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "next...date???",
+      "category": "punctuation",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "WHeN iS NeXt DaTe",
+      "category": "random_case",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "next date!!!",
+      "category": "exclamation",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "case???",
+      "category": "multiple_q",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "Brief.....",
+      "category": "dots",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "NEXT DATE PLEASE",
+      "category": "caps_polite",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "when is next hearing and what documents needed",
+      "category": "complex",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "brief about case and next steps",
+      "category": "complex",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "last order date and what was ordered",
+      "category": "complex",
+      "status": "PASS",
+      "response": "📋 I don't have the order date information in my records.\n\n**Tip:** Upload your court orders and I'll"
+    },
+    {
+      "query": "case status and upcoming deadlines",
+      "category": "complex",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "who is judge and when is hearing",
+      "category": "complex",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "what to file and when",
+      "category": "complex",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "parties involved and case type",
+      "category": "complex",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "filing date and current status",
+      "category": "complex",
+      "status": "PASS",
+      "response": "📋 I don't have the order date information in my records.\n\n**Tip:** Upload your court orders and I'll"
+    },
+    {
+      "query": "next date and preparation needed",
+      "category": "complex",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "case summary and recommended actions",
+      "category": "complex",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "hey, when's the next court date?",
+      "category": "informal",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "yo tell me about this case",
+      "category": "informal",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "sup, what do I do next",
+      "category": "informal",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "can you gimme case summary",
+      "category": "informal",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "bro when is hearing",
+      "category": "informal",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "dude what's the case about",
+      "category": "informal",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "man tell me next steps",
+      "category": "informal",
+      "status": "PASS",
+      "response": "## 📝 Recommended Next Steps\n\n1. **Track next hearing date**\n   - Monitor court website for updates\n "
+    },
+    {
+      "query": "yo what's next",
+      "category": "informal",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "hey quick question - next date?",
+      "category": "informal",
+      "status": "PASS",
+      "response": "📅 **Next Hearing Date:** Not yet scheduled.\n\nWould you like me to help you track when the next date "
+    },
+    {
+      "query": "wassup with this case",
+      "category": "informal",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "",
+      "category": "empty",
+      "status": "ERROR",
+      "error": "HTTP 422"
+    },
+    {
+      "query": " ",
+      "category": "space",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "?",
+      "category": "question",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "...",
+      "category": "dots_only",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "brief@#$%",
+      "category": "special",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "123456",
+      "category": "numbers",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "aaaaaaa",
+      "category": "repeated",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "xyz abc def",
+      "category": "gibberish",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "a",
+      "category": "single_char",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "brief brief brief brief",
+      "category": "repeated_word",
+      "status": "PASS",
+      "response": "## 📋 Case Brief: Pooja Manish Sukhija vs Manish Ramchand Shukhija\n\n**Parties:**\n- 👤 Client: Pooja Ma"
+    },
+    {
+      "query": "!@#$%^&*()",
+      "category": "symbols",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "________",
+      "category": "underscores",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "????????",
+      "category": "many_q",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": "!!!!!!!!",
+      "category": "many_exclaim",
+      "status": "ERROR",
+      "error": ""
+    },
+    {
+      "query": ",,,,,,,,",
+      "category": "commas",
+      "status": "ERROR",
+      "error": ""
+    }
+  ]
+}

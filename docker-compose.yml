@@ -1,0 +1,297 @@
+# ================================================
+# LawGent - Docker Compose Configuration
+# ================================================
+# Enterprise Legal AI Platform
+#
+# Services:
+#   - backend: FastAPI application
+#   - postgres: PostgreSQL database
+#   - redis: Caching and session store
+#   - weaviate: Vector database
+#   - ollama: Local LLM (development)
+#   - nginx: Reverse proxy
+#
+# Profiles:
+#   - default: Core services (backend, postgres, redis)
+#   - ai: Include AI services (ollama, weaviate)
+#   - full: All services including nginx
+#   - gpu: Enable GPU support for AI
+#
+# Usage:
+#   Development:  docker compose up
+#   With AI:      docker compose --profile ai up
+#   Production:   docker compose --profile full up -d
+#
+# ================================================
+
+name: lawgent
+
+# ==================== Networks ====================
+networks:
+  lawgent-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+# ==================== Volumes ====================
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  weaviate_data:
+    driver: local
+  ollama_data:
+    driver: local
+  uploads_data:
+    driver: local
+  nginx_certs:
+    driver: local
+
+# ==================== Services ====================
+services:
+  # -------------------- Backend API --------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: development
+    container_name: lawgent-backend
+    restart: unless-stopped
+    environment:
+      # Application
+      - ENVIRONMENT=development
+      - DEBUG=true
+      - SECRET_KEY=${SECRET_KEY:-your-super-secret-key-change-in-production}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:-your-32-byte-encryption-key-here!}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-jwt-secret-key-for-development-only}
+      
+      # Database
+      - DATABASE_HOST=postgres
+      - DATABASE_PORT=5432
+      - DATABASE_NAME=lawgent
+      - DATABASE_USER=lawgent
+      - DATABASE_PASSWORD=lawgent_secret
+      - DATABASE_SSL_MODE=prefer
+      
+      # Redis
+      - REDIS_URL=redis://redis:6379/0
+      
+      # AI Configuration
+      - AI_PROVIDER=ollama
+      - OLLAMA_HOST=host.docker.internal
+      - OLLAMA_PORT=11434
+      - OLLAMA_MODEL=llama3.1:8b
+      
+      # Vector Store
+      - VECTOR_STORE=weaviate
+      - WEAVIATE_URL=http://weaviate:8080
+      
+      # Sentry (optional)
+      - SENTRY_DSN=${SENTRY_DSN:-}
+      
+      # Security settings for development
+      - MFA_REQUIRED=false
+      - IP_WHITELIST_ENABLED=false
+      
+      # Embeddings
+      - EMBEDDING_MODEL=all-MiniLM-L6-v2
+    
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - uploads_data:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - lawgent-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # -------------------- PostgreSQL --------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: lawgent-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=lawgent
+      - POSTGRES_PASSWORD=lawgent_secret
+      - POSTGRES_DB=lawgent
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - lawgent-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lawgent -d lawgent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # -------------------- Redis --------------------
+  redis:
+    image: redis:7-alpine
+    container_name: lawgent-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - lawgent-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # -------------------- Weaviate Vector DB --------------------
+  weaviate:
+    image: semitechnologies/weaviate:1.24.1
+    container_name: lawgent-weaviate
+    restart: unless-stopped
+    profiles:
+      - ai
+      - full
+    environment:
+      - QUERY_DEFAULTS_LIMIT=25
+      - AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED=true
+      - PERSISTENCE_DATA_PATH=/var/lib/weaviate
+      - DEFAULT_VECTORIZER_MODULE=none
+      - ENABLE_MODULES=text2vec-transformers
+      - CLUSTER_HOSTNAME=node1
+    ports:
+      - "8080:8080"
+    volumes:
+      - weaviate_data:/var/lib/weaviate
+    networks:
+      - lawgent-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/v1/.well-known/ready"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # -------------------- Ollama (Local LLM) --------------------
+  ollama:
+    image: ollama/ollama:latest
+    container_name: lawgent-ollama
+    restart: unless-stopped
+    profiles:
+      - ai
+      - full
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - lawgent-network
+    # Pull Llama 3.1 8B model on startup
+    entrypoint: ["/bin/sh", "-c", "ollama serve & sleep 5 && ollama pull llama3.1:8b && wait"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+  # -------------------- Ollama GPU (NVIDIA) --------------------
+  ollama-gpu:
+    image: ollama/ollama:latest
+    container_name: lawgent-ollama-gpu
+    restart: unless-stopped
+    profiles:
+      - gpu
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - lawgent-network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    entrypoint: ["/bin/sh", "-c", "ollama serve & sleep 5 && ollama pull llama3.1:70b && wait"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+
+  # -------------------- Nginx Reverse Proxy --------------------
+  nginx:
+    image: nginx:alpine
+    container_name: lawgent-nginx
+    restart: unless-stopped
+    profiles:
+      - full
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/nginx/ssl:/etc/nginx/ssl:ro
+      - nginx_certs:/etc/letsencrypt
+    depends_on:
+      - backend
+    networks:
+      - lawgent-network
+
+  # -------------------- MinIO (S3-compatible storage) --------------------
+  minio:
+    image: minio/minio:latest
+    container_name: lawgent-minio
+    restart: unless-stopped
+    profiles:
+      - full
+    command: server /data --console-address ":9001"
+    environment:
+      - MINIO_ROOT_USER=lawgent_admin
+      - MINIO_ROOT_PASSWORD=lawgent_secret_key
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - uploads_data:/data
+    networks:
+      - lawgent-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # -------------------- pgAdmin (Database Management) --------------------
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: lawgent-pgadmin
+    restart: unless-stopped
+    profiles:
+      - dev
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@lawgent.in
+      - PGADMIN_DEFAULT_PASSWORD=admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - lawgent-network

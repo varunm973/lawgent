@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-01-04T14:30:19.250676",
+  "tests_run": 17,
+  "tests_passed": 23,
+  "issues_count": 2,
+  "issues": [
+    {
+      "id": 1,
+      "category": "Security",
+      "description": "No rate limiting detected on health endpoint",
+      "details": "",
+      "timestamp": "2026-01-04T14:29:20.893419"
+    },
+    {
+      "id": 2,
+      "category": "Validation",
+      "description": "Accepts extremely long input (10000 chars)",
+      "details": "",
+      "timestamp": "2026-01-04T14:30:12.751449"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"""Indian Legal Corpus package."""

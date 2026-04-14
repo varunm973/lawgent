@@ -1,0 +1,132 @@
+{
+  "timestamp": "2026-01-04T14:42:39.445631",
+  "total_issues": 15,
+  "by_severity": {
+    "critical": 1,
+    "high": 4,
+    "medium": 7,
+    "low": 3
+  },
+  "issues": [
+    {
+      "id": 1,
+      "category": "API",
+      "description": "Root endpoint returned 404",
+      "severity": "Medium",
+      "details": null,
+      "timestamp": "2026-01-04T14:38:01.006609"
+    },
+    {
+      "id": 2,
+      "category": "API",
+      "description": "Get user failed: 404",
+      "severity": "Medium",
+      "details": null,
+      "timestamp": "2026-01-04T14:38:48.054448"
+    },
+    {
+      "id": 3,
+      "category": "API",
+      "description": "Unexpected status 404 for /api/v1/auth/me",
+      "severity": "Low",
+      "details": null,
+      "timestamp": "2026-01-04T14:38:50.096200"
+    },
+    {
+      "id": 4,
+      "category": "Validation",
+      "description": "Case created with 10000 char title",
+      "severity": "Medium",
+      "details": "No max length validation",
+      "timestamp": "2026-01-04T14:39:08.588699"
+    },
+    {
+      "id": 5,
+      "category": "Security",
+      "description": "XSS payload stored in case title",
+      "severity": "High",
+      "details": "Frontend must escape this",
+      "timestamp": "2026-01-04T14:39:10.651708"
+    },
+    {
+      "id": 6,
+      "category": "API",
+      "description": "Message send failed: 404",
+      "severity": "High",
+      "details": "{\"detail\":\"Not Found\"}",
+      "timestamp": "2026-01-04T14:39:25.012870"
+    },
+    {
+      "id": 7,
+      "category": "API",
+      "description": "Document upload endpoint not found",
+      "severity": "High",
+      "details": null,
+      "timestamp": "2026-01-04T14:39:33.220647"
+    },
+    {
+      "id": 8,
+      "category": "API",
+      "description": "Calendar auth failed: 404",
+      "severity": "Medium",
+      "details": null,
+      "timestamp": "2026-01-04T14:39:37.317289"
+    },
+    {
+      "id": 9,
+      "category": "Security",
+      "description": "Missing security header: X-Content-Type-Options",
+      "severity": "Medium",
+      "details": null,
+      "timestamp": "2026-01-04T14:40:14.670501"
+    },
+    {
+      "id": 10,
+      "category": "Security",
+      "description": "Missing security header: X-Frame-Options",
+      "severity": "Medium",
+      "details": null,
+      "timestamp": "2026-01-04T14:40:14.670501"
+    },
+    {
+      "id": 11,
+      "category": "Security",
+      "description": "Missing security header: X-XSS-Protection",
+      "severity": "Medium",
+      "details": null,
+      "timestamp": "2026-01-04T14:40:14.670501"
+    },
+    {
+      "id": 12,
+      "category": "Security",
+      "description": "Missing security header: Strict-Transport-Security",
+      "severity": "Low",
+      "details": null,
+      "timestamp": "2026-01-04T14:40:14.670501"
+    },
+    {
+      "id": 13,
+      "category": "Security",
+      "description": "Missing security header: Content-Security-Policy",
+      "severity": "Low",
+      "details": null,
+      "timestamp": "2026-01-04T14:40:14.670501"
+    },
+    {
+      "id": 14,
+      "category": "Security",
+      "description": "No rate limiting after 50 rapid requests",
+      "severity": "High",
+      "details": "Should implement rate limiting",
+      "timestamp": "2026-01-04T14:41:56.596269"
+    },
+    {
+      "id": 15,
+      "category": "Security",
+      "description": "No rate limiting on login endpoint",
+      "severity": "Critical",
+      "details": "Allows brute force attacks",
+      "timestamp": "2026-01-04T14:42:37.390713"
+    }
+  ]
+}
